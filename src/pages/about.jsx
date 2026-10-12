@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import Seo, { ORG_ID, WEBSITE_ID } from '../components/Seo';
-import Logo from '../components/Logo';
 import GlassCard from '../components/GlassCard';
 import ScrollCut from '../components/ScrollCut';
 import TeamModal from '../components/TeamModal';
@@ -84,7 +83,6 @@ export default function About() {
         {/* Five full-refraction glass cards + the nav: intentionally over the glass-surface budget (4 per screen, 2 on mobile) — a page-specific exception per explicit client direction for /about. GlassCard still degrades on its own (data-glass). The circle illustration itself is still a placeholder (no real portraits yet); the name/role caption underneath is real. */}
         <ul ref={clusterRef} className="about__cluster" aria-label="Ekip üyeleri">
           {TEAM.map((person, i) => {
-            const n = String(i + 1).padStart(2, '0');
             return (
               <li key={person.name} ref={(el) => { itemRefs.current[i] = el; }} className="about__avatar" data-reveal>
                 <GlassCard radius="small" variant="frost" refraction="card" className="about__avatar-card" contentClassName="about__avatar-card-content">
@@ -97,8 +95,7 @@ export default function About() {
                     onClick={() => setActive(i)}
                   >
                     <span className="about__avatar-slot">
-                      <span className="about__avatar-label">Avatar · {n}</span>
-                      <span className="about__avatar-note">Yer tutucu</span>
+                      <img className="about__avatar-img" src={person.photo} alt="" width="720" height="720" loading="lazy" decoding="async" draggable="false" />
                     </span>
                     <span className="about__avatar-caps">
                       <span className="about__avatar-cap about__avatar-cap--name">{person.name}</span>
@@ -138,7 +135,7 @@ export default function About() {
       {/* Signal-coloured mark: an intentional, page-specific exception to the ink/paper-only logo rule, per explicit client direction for /about.
           Same for the variant — the monogram is normally the compact/sub-32px mark; here it is the client-directed closing mark at display size. */}
       <div className="about__mark" data-reveal>
-        <Logo variant="monogram" decorative />
+        <img className="about__mark-img" src="/images/team/muhur.webp" alt="" width="800" height="800" loading="lazy" decoding="async" />
       </div>
     </main>
   );

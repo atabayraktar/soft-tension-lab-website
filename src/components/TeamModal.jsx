@@ -256,7 +256,6 @@ export default function TeamModal({ person, index, sourceEl, onClose }) {
   }, []);
 
   const onLayerClick = (e) => { if (e.target === e.currentTarget) requestClose(); };
-  const n = String(index + 1).padStart(2, '0');
 
   return createPortal(
     <div className="team-modal">
@@ -273,8 +272,7 @@ export default function TeamModal({ person, index, sourceEl, onClose }) {
           <GlassCard radius="small" variant="tint" refraction="card" className="team-modal__glass" contentClassName="team-modal__content">
             <div ref={bodyRef} className="team-modal__body">
               <span className="team-modal__slot">
-                <span className="team-modal__label">Avatar · {n}</span>
-                <span className="team-modal__note">Yer tutucu</span>
+                <img className="team-modal__img" src={person.photo} alt="" width="720" height="720" decoding="async" draggable="false" />
               </span>
               <div className="team-modal__text">
                 <div className="team-modal__caps">

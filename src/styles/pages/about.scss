@@ -199,28 +199,13 @@
   position: relative;
   width: 100%;
   aspect-ratio: 1;
-  display: grid;
-  place-content: center;
-  gap: .35rem;
-  text-align: center;
+  display: block;
   border-radius: $r-pill;
   border: 1px solid $ink-15;
   overflow: hidden;
   background: $paper;
-  color: $ink-65;
-  &::before { content: ''; position: absolute; inset: 0; background: $ink-05; }
-  > * { position: relative; }
 }
-.about__avatar-label { @include label(.6875rem, .16em); }
-.about__avatar-note  { @include label(.625rem, .14em); }
-@include up($bp-md) {
-  .about__avatar-label { font-size: .8125rem; letter-spacing: .2em; }
-  .about__avatar-note  { font-size: .6875rem; }
-}
-@include short-landscape {
-  .about__avatar-label { font-size: .6875rem; letter-spacing: .16em; }
-  .about__avatar-note  { font-size: .625rem; }
-}
+.about__avatar-img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 // Name + role, stacked under the circle, inside the card. Real copy (unlike the circle's
 // still-placeholder illustration), so it wraps freely instead of the single-line caption
@@ -235,13 +220,17 @@
   @include label(.625rem, .1em);
   color: $ink-65;
   text-wrap: balance;
-  &--name { color: $ink; font-weight: 700; }
+  font-weight: 400;
+  &--name { color: $ink; font-weight: 800; }
   @include up($bp-md) { font-size: .6875rem; letter-spacing: .14em; }
 }
 // A role with a "/" (co-founder titles) breaks there instead of showing the slash —
 // "Kurucu Ortak" on its own line, the specialty below it, which still wraps normally
 // (it can run to two lines, e.g. Ömer's — see the card-height note above).
 .about__avatar-cap-line { display: block; }
+// Weight steps down the card: name 800 → first title ("Kurucu Ortak", or a lone role) 600 → specialty 400.
+.about__avatar-cap-line:first-child { font-weight: 600; }
+.about__avatar-cap-line:not(:first-child) { font-weight: 400; margin-top: .2rem; }
 .about__avatar-cap-line:first-child:not(:last-child) { white-space: nowrap; letter-spacing: .04em; }
 
 // A role with no "/" (one segment — Motion Design, Web Design, the acknowledgement line)
@@ -294,6 +283,5 @@
   display: flex;
   justify-content: center;
   padding-bottom: var(--section);
-  color: $signal;
-  .logo { width: clamp(7rem, 15vw, 12.5rem); height: auto; }
+  .about__mark-img { display: block; width: clamp(9.5rem, 21vw, 17.5rem); height: auto; aspect-ratio: 1; -webkit-mask-image: radial-gradient(circle, #000 58%, transparent 71%); mask-image: radial-gradient(circle, #000 58%, transparent 71%); }
 }

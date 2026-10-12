@@ -57,6 +57,17 @@
   @include short-landscape { font-size: clamp(1.75rem, 11vh, 3.25rem); }
 }
 
+// Studio arrow: sits at the text's top-right corner, cap-height sized, colour follows the link.
+.finale__arrow {
+  display: inline-block;
+  width: .5em;
+  height: .48em;
+  margin-left: .1em;
+  vertical-align: top;
+  margin-top: .04em;
+  fill: currentColor;
+}
+
 // Extra room above the notify row, on top of .finale__inner's own gap — so the button
 // breathes on its own before the mail form starts, on every breakpoint.
 .finale__notify { width: 100%; margin-top: clamp(4rem, 9vw, 7.5rem); display: grid; justify-items: center; }

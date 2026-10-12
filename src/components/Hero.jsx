@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import GlassCard from './GlassCard';
 import TopplingText from './TopplingText';
 import { HERO_LINES } from '../lib/site';
@@ -8,10 +8,29 @@ import { HERO_LINES } from '../lib/site';
  * panel. The scroll through the pin bursts the headline's letters apart and drops them
  * onto the floor of the glass; scrolling back flies them home (TopplingText, scroll mode).
  *
- * Background: a plain near-black slot until the TouchDesigner loop exists. Drop a muted
- * <video autoPlay loop playsInline> into `.hero__bg` when the asset arrives — the slot's
- * own colour stays as its poster, nothing else changes.
+ * Background: the studio's looping ambient video — landscape cut on wide screens, portrait
+ * cut on tall ones (picked once on mount, so only one file is ever downloaded). The glass
+ * panel above it blurs it slightly; the slot's black stays as the colour behind it.
  */
+const VIDEOS = {
+  landscape: { src: '/video/hero-desktop.mp4', poster: '/video/hero-desktop.jpg' },
+  portrait: { src: '/video/hero-mobile.mp4', poster: '/video/hero-mobile.jpg' },
+};
+
+function HeroVideo() {
+  const [cut, setCut] = useState(null);
+  const [still, setStill] = useState(false);
+  useEffect(() => {
+    setCut(window.matchMedia('(orientation: portrait)').matches ? 'portrait' : 'landscape');
+    setStill(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }, []);
+  if (!cut) return null;
+  const v = VIDEOS[cut];
+  // Reduced motion: the poster frame only, no playback.
+  if (still) return <img src={v.poster} alt="" className="hero__video" decoding="async" />;
+  return <video className="hero__video" src={v.src} poster={v.poster} autoPlay muted loop playsInline preload="auto" disablePictureInPicture />;
+}
+
 export default function Hero() {
   const pinRef = useRef(null);
   // iOS 26 Safari keeps the LAST fixed/sticky element it sampled as the source of its bar
@@ -37,7 +56,7 @@ export default function Hero() {
     // hero sticks inside it while the scroll through that extra height drives the burst.
     <div ref={pinRef} className="hero-pin" data-topple-pin>
     <section className="hero" data-topple-scope data-nav-invert aria-labelledby="hero-title">
-      <div className="hero__bg" aria-hidden="true" />
+      <div className="hero__bg" aria-hidden="true"><HeroVideo /></div>
 
       {/* `clear` is the lightest wash: over the black slot it reads as neutral near-black (`frost`
           turned it warm grey, `tint` navy). */}

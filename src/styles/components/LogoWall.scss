@@ -14,33 +14,32 @@
 
 .logowall__cell {
   position: relative;
-  overflow: hidden;                       // the zoomed image stays inside its box
+  overflow: visible;                      // the corner marks hover-slide just past the edge; the image layer clips itself
   border-radius: $r-small;
-  aspect-ratio: 5 / 3;
+  aspect-ratio: 5 / 4;
   display: grid;
   place-items: center;
   --cap: #{$paper};                       // captions sit on the image: dark image → light text
   &--light { --cap: #{$ink}; }            // light image → dark text
-  @for $i from 1 through 9 {
+  @for $i from 1 through 15 {
     &:nth-child(#{$i}) { --reveal-delay: #{($i - 1) * 45ms}; }
   }
 }
 
-// The slot: paper at 8% — a quiet stand-in with the wordmark's rhythm, no chrome.
+
+// The image layer: the mark on a ground only a breath lighter than the page — no chrome.
 .logowall__slot {
-  width: 100%;
-  height: 100%;
-  display: grid;
-  place-content: center;
-  gap: .4rem;
-  text-align: center;
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
   border-radius: $r-small;
-  background: $paper-08;
-  color: $paper-70;
+  background: rgba($paper, .035);          // almost the page ground, a breath lighter
   transition: transform $dur-reveal $ease-out-expo;   // hover zoom (the image layer only — captions stay put)
-  .logowall__slot-label { @include label(.75rem, .22em); }
-  .logowall__slot-note  { @include label(.625rem, .2em); color: $paper-70; }
 }
+
+// The caption strip stays clear of the mark: the image only gets the box above it.
+.logowall__img { display: block; width: 100%; height: calc(100% - 3.25rem); object-fit: contain; }
 
 // Two info captions pinned inside the image: bottom-left / bottom-right.
 .logowall__cap {
@@ -48,6 +47,7 @@
   position: absolute;
   bottom: clamp(.6rem, 1.6vw, 1rem);
   max-width: 46%;
+  font-weight: 400;
   color: var(--cap);
   &--left  { left:  clamp(.6rem, 1.6vw, 1rem); text-align: left; }
   &--right { right: clamp(.6rem, 1.6vw, 1rem); text-align: right; }
@@ -62,4 +62,48 @@
 @include reduced-motion {
   .logowall__slot { transition: none; }
   .logowall__cell:hover .logowall__slot { transform: none; }
+}
+
+// Country flags, bottom-left: tiny, flat, side by side — they say where the client works from.
+.logowall__flags {
+  position: absolute;
+  left: clamp(.6rem, 1.6vw, 1rem);
+  bottom: clamp(.6rem, 1.6vw, 1rem);
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  .flag {
+    display: block;
+    width: 1.125rem;
+    height: .75rem;
+    border-radius: 1px;
+    box-shadow: 0 0 0 1px $paper-08;      // a hairline keeps the white-field flags (IE, MT) edged on dark
+  }
+}
+
+// Corner marks instead of a box fill: a hairline "L" bracket at the top-left and the
+// bottom-right of every cell, like crop marks around the logo. Opacity + transform only —
+// on hover (fine pointers) they brighten and each slides a few px toward its corner.
+.logowall__cell {
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: clamp(1rem, 2.4vw, 1.5rem);
+    height: clamp(1rem, 2.4vw, 1.5rem);
+    border: 0 solid $paper;
+    opacity: .4;
+    pointer-events: none;
+    transition: opacity $dur-reveal $ease-out-expo, transform $dur-reveal $ease-out-expo;
+  }
+  &::before { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+  &::after  { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+}
+@include fine-pointer {
+  .logowall__cell:hover::before { opacity: 1; transform: translate(-3px, -3px); }
+  .logowall__cell:hover::after  { opacity: 1; transform: translate(3px, 3px); }
+}
+@include reduced-motion {
+  .logowall__cell::before, .logowall__cell::after { transition: none; }
+  .logowall__cell:hover::before, .logowall__cell:hover::after { transform: none; }
 }

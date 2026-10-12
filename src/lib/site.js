@@ -54,26 +54,31 @@ export const MANIFESTO = [
 export const TEAM = [
   {
     name: 'Cemre Ece Kurtman',
+    photo: '/images/team/cemre.webp',
     role: 'Kurucu Ortak / Ressam & İllüstratör',
     bio: 'Tuval, kâğıt ve fiziksel üretim teknikleriyle projelere organik dokunuşlar katıyor. Stüdyonun "sanatsal sezgi" tarafını ve bağımsız üretim pratiğini yönlendiriyor.',
   },
   {
     name: 'Ömer Akbaş',
+    photo: '/images/team/omer.webp',
     role: 'Kurucu Ortak / Marka Kimliği & Tasarım Sistemleri',
     bio: 'Markaların görsel dünyalarını mimari bir titizlikle inşa ediyor. Logo sistemlerini ve marka kılavuzlarını kurgulayarak, stüdyonun o "sistematik tasarım" aklını temsil ediyor.',
   },
   {
     name: 'Celal Karakuş',
+    photo: '/images/team/celal.webp',
     role: 'Motion Design & Ses Tasarımı',
     bio: 'Statik tasarımları ve markanın sesini ekranda harekete geçiriyor. İşin kurgusunu, hareketli grafiklerini ve işitsel dünyasını tasarlayarak projelerin dinamik ritmini belirliyor.',
   },
   {
     name: 'Ata Bayraktar',
+    photo: '/images/team/ata.webp',
     role: 'Web Tasarımı & Arayüz',
     bio: 'Kimliği dijital dünyaya taşıyor, markanın ekrandaki yaşam alanını kodlar ve piksellerle kuruyor. Görselin arkasında pürüzsüz çalışan, temiz arayüzler ve web mimarileri tasarlıyor.',
   },
   {
     name: 'Atike & Çocuk',
+    photo: '/images/team/atike.webp',
     role: 'Duygusal Destek',
     bio: 'Stüdyonun en yoğun anlarında sürece doğrudan müdahale ederek stresi sıfırlıyorlar. Ekran önünde uyuyarak veya kritik anlarda klavyeye basarak ekibi dengede tutuyorlar.',
   },

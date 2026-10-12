@@ -16,6 +16,13 @@ const CHECK_ICON = (
   </svg>
 );
 
+// Studio arrow (public/icons/arrow-icon.svg), inlined so it follows the link's colour.
+const ARROW_ICON = (
+  <svg className="finale__arrow" viewBox="42 58 100 96" fill="currentColor" aria-hidden="true" focusable="false">
+    <path d="M117.37,136.69l21.37-16.32c.55-.42.87-1.07.87-1.76v-56.04c0-1.22-.99-2.21-2.21-2.21l-56.27.03c-.69,0-1.34.32-1.75.87l-16.47,21.47c-1.44,1.88-.1,4.6,2.27,4.6h23.6c1.98,0,2.96,2.4,1.55,3.79l-29.26,28.77c-.87.85-.88,2.25-.03,3.12l15.58,15.96c.86.88,2.28.89,3.15.02l29.4-29.4c1.4-1.4,3.79-.4,3.78,1.58l-.15,23.24c-.02,2.38,2.7,3.73,4.59,2.29Z" />
+  </svg>
+);
+
 // The mail line under the notify form: click the address to open a mail client, or the
 // small icon beside it to copy it instead — one or the other, never both from one tap.
 function MailLine() {
@@ -71,7 +78,7 @@ export default function FooterFinale() {
         </ul>
 
         <div className="finale__start" data-reveal>
-          <Link href="/contact/" className="glitch glitch--loop finale__go" data-text="Proje Başlat">Proje Başlat</Link>
+          <Link href="/contact/" className="glitch glitch--loop finale__go" data-text="Proje Başlat">Proje Başlat{ARROW_ICON}</Link>
         </div>
 
         <div className="finale__notify" data-reveal>
