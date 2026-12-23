@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Logo from './Logo';
+import MadeByAta from './MadeByAta';
 import SocialLinks from './SocialLinks';
 import { SITE } from '../lib/site';
 
@@ -31,10 +32,13 @@ export default function Footer({ theme = 'light' }) {
   return (
     <footer ref={ref} className={`footer footer--${theme} ${grain}`.trim()} data-nav-invert={theme !== 'light' ? true : undefined}>
       <div className="wrap footer__row">
-        <Link href="/" className="footer__brand" aria-label="SOFT TENSION LAB — ana sayfa">
-          <Logo variant="monogram" className="footer__mark" decorative />
-          <Logo variant="logotype" className="footer__mark" decorative />
-        </Link>
+        <div className="footer__left">
+          <Link href="/" className="footer__brand" aria-label="SOFT TENSION LAB — ana sayfa">
+            <Logo variant="monogram" className="footer__mark" decorative />
+            <Logo variant="logotype" className="footer__mark" decorative />
+          </Link>
+          <MadeByAta />
+        </div>
 
         <div className="footer__copy">
           <p className="footer__label">© {year} {SITE.name} | Tüm hakları saklıdır.</p>
